@@ -1,0 +1,242 @@
+{
+  "jw-home-dark": {
+    "sha256": "5f9bb1d82a45afae4297722e123e16a183ab0cf0d817fc353b1947016fa82ce2",
+    "bytes": 32220
+  },
+  "jw-home-light": {
+    "sha256": "407111652dc83e1d240c751f1790ca66db1f02b2e1d7052d587bc3bdd59dba09",
+    "bytes": 30446
+  },
+  "jw-home-ar-dark": {
+    "sha256": "689823c04be58534bbbb7423554e33f3d476c05bc3020618a43d6caa3ddd3938",
+    "bytes": 28660
+  },
+  "jw-home-ar-light": {
+    "sha256": "ba0cba1141e0f728b194661c6f5527f0cc807e820258ece61f50a42300b2e237",
+    "bytes": 26210
+  },
+  "jw-loupe": {
+    "sha256": "59d15be40ef4e6048dd19a3417282124ce39d95aa6509c7ff48ec1df432b60f3",
+    "bytes": 31424
+  },
+  "jw-loupe-ar": {
+    "sha256": "d7b45033f77285d56d314f5409fb7ba4b932d66eb6c0ff39483196c1df0ec6a0",
+    "bytes": 29366
+  },
+  "jw-loupe-detail": {
+    "sha256": "8805d73cf85936a60629f3c487a2a6f57d0ae2cd58775ac0b5005ba129f5d150",
+    "bytes": 30572
+  },
+  "jw-selection-dark": {
+    "sha256": "6c500051cc67950adb3a0bfd09f1c1102fe2581eab18c7bf6c21252ff29b0042",
+    "bytes": 21364
+  },
+  "jw-turntable-dark": {
+    "sha256": "e97ef96d2cdc37804f85fc29ea5e7c6eab5fd0a83b2f8bff987ab85ac7a9ebbb",
+    "bytes": 11968
+  },
+  "jw-photo-celeste": {
+    "sha256": "ac2640df90b2d38265f7199d46058b47d3c64a52cdd2da9aba0cbce81625a405",
+    "bytes": 9938
+  },
+  "jw-mobile-dark": {
+    "sha256": "4553ae51ea3a47eaea165dfb59007add8342edb6c0946fcb62a98150d61f723b",
+    "bytes": 19444
+  },
+  "jw-mobile-light": {
+    "sha256": "098e6c6de7cd7865930fb4d72f7cb16a4be103dd14d938802bd2078145e924e5",
+    "bytes": 17412
+  },
+  "jw-mobile-product": {
+    "sha256": "db7855ce824c2dc5177d5b75797d571e63298c4e10270b597f538adcb33c75cb",
+    "bytes": 31148
+  },
+  "cms-builder-dark": {
+    "sha256": "d16fbce9241a028e25bbe481ff1c49083a9c79a763a8b690fba894c85a863ed6",
+    "bytes": 46938
+  },
+  "cms-dashboard-dark": {
+    "sha256": "9be06c89dadcc3fa1596cd1370647d09fe533d6f9b5298a892cc0797d533bf1c",
+    "bytes": 37820
+  },
+  "cms-dashboard-light": {
+    "sha256": "e2c79bae7b9b8e5eafbaeaeafbd6ac4b6c6b8709edd84ccc79ac5a69ecbd0c85",
+    "bytes": 37038
+  },
+  "cms-gold-rates": {
+    "sha256": "1bef069eb6526667b3fb3e9e8f0dd66b9e4267449d213405b12eba30b93c9d3a",
+    "bytes": 38302
+  },
+  "cms-mobile-dashboard": {
+    "sha256": "9e6f4f29638bc0d2a0d13872702bd7b448eb4b73dfec5ed4ef1392684824df65",
+    "bytes": 13004
+  },
+  "cms-pricing": {
+    "sha256": "14545f776c16d04b183fcf949daf52c55408cadccfe4c617601d6f243458ca81",
+    "bytes": 36100
+  },
+  "cms-product-light": {
+    "sha256": "a924e704725bef0ff079b6420c2f613c77ab59f78351c62c55108592572fc9ca",
+    "bytes": 33068
+  },
+  "cms-review-light": {
+    "sha256": "f7dac66dcb5909d84de6d0deccc6b3ad42c33a81a7d463a5fca25f2bf3176785",
+    "bytes": 34622
+  },
+  "bn-home": {
+    "sha256": "a007fb0a8bb5545811513e5693da4c0febcf679459ce6c09e3a5e7d5ae466185",
+    "bytes": 44252
+  },
+  "bn-cours": {
+    "sha256": "7328b49414424fcc32e6091a306288d62fb92471f621fae181887eafe49b78f1",
+    "bytes": 51514
+  },
+  "bn-tile": {
+    "sha256": "1e27306559c822b18429c61ef47d5940e456f94de4616d1e82a1cae00b12c1d8",
+    "bytes": 26928
+  },
+  "bn-m-home": {
+    "sha256": "39c4f07c0799b9d3d60cc9f0060f61297365fb8876c738f5fec68c8690fdaf3c",
+    "bytes": 17930
+  },
+  "bn-m-cours": {
+    "sha256": "748af2ba4ccd64da02e5c1fd7e9839515578a89baf61b374670429b6ad945b41",
+    "bytes": 12828
+  },
+  "bn-xd-annonces": {
+    "sha256": "980f924e13a1d79bc474164faeeffd558621c4dccf92a270dd85066f55e3e4bd",
+    "bytes": 24316
+  },
+  "bn-xd-form": {
+    "sha256": "eb2d0373c530a9f31150a0cfe2fee917413da9f8229809ba7c153bd6648af3e8",
+    "bytes": 25200
+  },
+  "im-home": {
+    "sha256": "6d8303cbdb28cbbee601d89bb8073a6065b2481448deac786a5033e65eb17bc8",
+    "bytes": 20980
+  },
+  "im-filters": {
+    "sha256": "75cf04b385eeb4dc454f5920976e3a3c240e890c60ab8af05417f39ff698d1e4",
+    "bytes": 34026
+  },
+  "im-products": {
+    "sha256": "ac7d00e3e5be513b4660d216625a4de73c915bb51ea76259ade06d7cd276f55b",
+    "bytes": 32984
+  },
+  "im-projects": {
+    "sha256": "942a6940e86c265b248543ef168e31c97c16412c4f5acb2006cdbe41917e5566",
+    "bytes": 25328
+  },
+  "alt-login": {
+    "sha256": "2fe8f8e8e6f121006f23f650c4c99e6425a0af5d761030336dd6dc529cfc0583",
+    "bytes": 9524
+  },
+  "alt-home": {
+    "sha256": "c0193bb02d8bbb32af0f4c96c2b7cfa24b57bb261c18cb5d3b0ae4fcde2d5b94",
+    "bytes": 11074
+  },
+  "alt-settings": {
+    "sha256": "0e3cd5c51b12ee7469db52e6fa81967c6654705767fa57ac1fd592223c5b8abd",
+    "bytes": 20824
+  },
+  "alt-tile": {
+    "sha256": "c999b7bd22c048e16c134975ff0bc6dcdf72513a91a76668b851f61b09175064",
+    "bytes": 40096
+  },
+  "sd-lp1-fr": {
+    "sha256": "c690ccefb6bcd8a9b79f7fcf7149b2e4829106ccd8e00f5903ed6bba12ab7946",
+    "bytes": 33472
+  },
+  "sd-lp1-ar": {
+    "sha256": "fa7db3645977af25e09a35bdfeff1cb26a96eb80e03329f590485ac756c66c14",
+    "bytes": 27334
+  },
+  "sd-lp2-fr": {
+    "sha256": "4cd78e31c484cfb5875b5697407347fdf2fbaf114873ae4956e3c216c4f03860",
+    "bytes": 29502
+  },
+  "sd-lp2-ar": {
+    "sha256": "2098d1702fd28b400f57fd6ed7bd1e888b86e9a593f803c16263f42a923afd54",
+    "bytes": 22796
+  },
+  "sd-lp1-fr-mobile": {
+    "sha256": "e8e9ceff5e569e928a520287beefcebbb9cb97535b7896d0b6465414f1bba62c",
+    "bytes": 38908
+  },
+  "sd-lp1-ar-mobile": {
+    "sha256": "5e3f035bcff93a3262d2d5595c03a830d71ce875e6b2e89c648e17978e7b5c8b",
+    "bytes": 33592
+  },
+  "sd-lp2-fr-mobile": {
+    "sha256": "f59a1745685840011e7b383576088b7e0721e2b88c090c8ec2b3ddf41c90883c",
+    "bytes": 25156
+  },
+  "sd-lp2-ar-mobile": {
+    "sha256": "32d102a7a634e4e84f9fe602e7e17a13322d585ea4d13eec9e02570fd835c287",
+    "bytes": 18996
+  },
+  "sd-lp2-fr-sticky": {
+    "sha256": "f3e8f4010664742f2f82e253fa946c0f3fffd19fbc608c35f45af6e595a48a4d",
+    "bytes": 25594
+  },
+  "vv-home": {
+    "sha256": "3cf964e2e01a287b911fbbc438a420254e220fe8a64fe7b53f84b80c36eb3462",
+    "bytes": 23554
+  },
+  "vv-shelf": {
+    "sha256": "50998c8dfe849a7293f32ebd8aa1a60750aa0b3a44c4e75ccb628470abfe3f49",
+    "bytes": 23606
+  },
+  "vv-book": {
+    "sha256": "4dd7220f5c4e60dcdadb5a769424532e1475e56189cdd7e9e53fa8cb6fbea0ed",
+    "bytes": 29406
+  },
+  "vv-author": {
+    "sha256": "16e367768914c2dcde0fd64ff2e8913a3eb95647ab658cd3f0c1db43e94b6ef6",
+    "bytes": 19066
+  },
+  "vv-contact": {
+    "sha256": "4bbeca86288bb5ab04640ab432c844d7f8bdf918bf9880d56408d1bfad9a2750",
+    "bytes": 7460
+  },
+  "vv-m-home": {
+    "sha256": "ab6a9e36218b0b4130cfd53e3314e1b257cf308692091b61ab996aa68c64bfca",
+    "bytes": 25308
+  },
+  "vv-m-shelf": {
+    "sha256": "38b6e7e21bff4438634d1e67811aa57028050f5248f634cfa25fff06100080d4",
+    "bytes": 29154
+  },
+  "vv-m-book": {
+    "sha256": "710d8ec8aa397b82b68fea449b53ba5649a554444a4b96e79d63c9d7ebcc26cf",
+    "bytes": 30576
+  },
+  "vet-today-fr": {
+    "sha256": "572d88d509277d67a9edd5d19737c52566177762c147d19d369bee66f546c60f",
+    "bytes": 32760
+  },
+  "vet-today-ar": {
+    "sha256": "2949c7c4df42915aa0b22b825fc7bff277283f53d46777fd5d4b8f7e78ac74f9",
+    "bytes": 28388
+  },
+  "vet-consultation": {
+    "sha256": "d009964f280e4c76fd40c93206c52c8ef3da2e990c99459004993b806d8c9eb6",
+    "bytes": 25826
+  },
+  "vet-login": {
+    "sha256": "2bdb4592aa99b5753b39351980151a539ae52a7d2b5021e82a3063a6f0df0f60",
+    "bytes": 26940
+  },
+  "vet-today-mobile": {
+    "sha256": "06f32c09669cfe770b7d677a35662a236d57d267d88d3964c31e43230db927e3",
+    "bytes": 32364
+  },
+  "vet-agenda-ar-mobile": {
+    "sha256": "eeacda89af139802fa94bf86a73f9388f394e7436522969b5ba097037ad1a4a6",
+    "bytes": 26346
+  },
+  "portrait": {
+    "sha256": "b3e20fa70cfafb45dc659d548c0863f52fb7770aff37052d2178127231450402",
+    "bytes": 20928
+  }
+}

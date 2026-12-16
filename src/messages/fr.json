@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "siteName": "Ahmed Chaouki Maamri",
+    "title": "Ahmed Chaouki Maamri · Ingénieur frontend et développeur créatif",
+    "description": "Ingénieur frontend et développeur créatif, plus de 4 ans en production. Marketplaces, back-offices, ERP, landing pages et applications mobiles, en React, Next.js, Vue et React Native.",
+    "caseStudySuffix": "Étude de cas"
+  },
+  "nav": {
+    "skip": "Aller au contenu",
+    "home": "Ahmed Chaouki Maamri, accueil",
+    "homeSuffix": "accueil",
+    "label": "Principale",
+    "work": "Projets",
+    "experience": "Expérience",
+    "about": "À propos",
+    "contact": "Contact",
+    "cv": "CV",
+    "cvLabel": "Ouvrir le CV (PDF, portfolio en ligne)",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "language": "Langue",
+    "switchTo": "Read in English",
+    "otherLocaleShort": "EN"
+  },
+  "hero": {
+    "nameFirst": "Ahmed Chaouki",
+    "nameLast": "Maamri",
+    "title": "Ingénieur frontend et développeur créatif",
+    "intro": "Je développe des applications web, des back-offices, des landing pages et des interfaces interactives. Plus de 4 ans en production, sur le web et sur mobile.",
+    "viewWork": "Voir la sélection de projets",
+    "downloadCv": "Télécharger le CV",
+    "nowShowing": "À l’affiche",
+    "galleryLabel": "Illustrations de substitution des projets",
+    "pauseMotion": "Mettre la galerie en pause",
+    "playMotion": "Lancer la galerie"
+  },
+  "work": {
+    "title": "Sélection de projets",
+    "intro": "Huit projets : ma propre boutique en ligne, son back-office et un SaaS de clinique, tous en développement ; trois produits réalisés en équipe ; des landing pages et un site d’auteur pour des clients.",
+    "indexLabel": "Les huit projets",
+    "projectCount": "{index} sur {total}",
+    "layersLabel": "Couches de la stack Store Manager",
+    "layersHint": "Choisissez une couche pour la mettre au premier plan.",
+    "explode": "Écarter les couches",
+    "collapse": "Empiler les couches"
+  },
+  "caseStudy": {
+    "allWork": "Tous les projets",
+    "overview": "Vue d’ensemble",
+    "contribution": "Ma contribution",
+    "decisions": "Défis et décisions",
+    "demos": "En images",
+    "next": "Étude de cas suivante",
+    "links": "Liens",
+    "facts": "Fiche du projet",
+    "expand": "Agrandir : {caption}",
+    "close": "Fermer",
+    "dialogLabel": "Image agrandie",
+    "opensInNewTab": "s’ouvre dans un nouvel onglet",
+    "projectOf": "Projet {index} sur {total}",
+    "challenge": "Défi",
+    "decision": "Décision"
+  },
+  "media": {
+    "withheld": "Image non publiée, en attente d’autorisation",
+    "standIn": "Illustration de substitution : {alt}",
+    "standInTag": "Illustration de substitution",
+    "standInGroup": "Illustrations de substitution",
+    "standInCaption": "L’original montre : {caption}"
+  },
+  "experience": {
+    "title": "Expérience",
+    "downloadCv": "Télécharger le CV complet",
+    "whatIDid": "Missions",
+    "projects": "Projets",
+    "stack": "Stack",
+    "openCase": "Étude de cas",
+    "timelineLabel": "Postes de {start} à aujourd’hui, une ligne par poste",
+    "now": "Aujourd’hui"
+  },
+  "expertise": {
+    "title": "Expertise technique",
+    "legendCase": "Étude de cas dans ce portfolio",
+    "legendRole": "Poste issu de mon expérience (texte seul)",
+    "seenIn": "À voir dans",
+    "builtWith": "Réalisé avec",
+    "caseStudy": "Étude de cas",
+    "role": "Poste"
+  },
+  "howIWork": {
+    "title": "Ma façon de travailler",
+    "index": "Principes",
+    "inPractice": "En pratique"
+  },
+  "about": {
+    "title": "À propos",
+    "portraitNote": "Portrait"
+  },
+  "contact": {
+    "title": "Travaillons ensemble.",
+    "liveContact": "Me contacter sur le portfolio en ligne",
+    "recruitersEyebrow": "Pour les recruteurs et les équipes",
+    "recruitersTitle": "Postes d’ingénieur frontend",
+    "recruitersBody": "React, Next.js, Vue ou React Native, dans des équipes produit attentives aux détails : en télétravail, ou sur place, y compris à l’étranger. Le CV retrace tout mon parcours.",
+    "recruitersAction": "Ouvrir le CV (PDF)",
+    "projectsEyebrow": "Pour les projets freelance",
+    "projectsTitle": "Applications web, boutiques en ligne et landing pages",
+    "projectsBody": "Dites-moi quel est votre projet, à qui il s’adresse et pour quand il doit être livré. Je vous réponds avec des questions ou un premier plan de travail.",
+    "projectsAction": "M’écrire au sujet d’un projet sur le portfolio en ligne",
+    "profiles": "Profils"
+  },
+  "footer": {
+    "rights": "© 2026 Ahmed Chaouki Maamri · Ingénieur frontend et développeur créatif",
+    "backToTop": "Retour en haut",
+    "showcase": "Version vitrine technique. Les images des projets sont des illustrations de substitution originales ; le portfolio en ligne montre les vrais écrans.",
+    "livePortfolio": "Voir le portfolio en ligne"
+  },
+  "notFound": {
+    "title": "Cette page n’existe pas.",
+    "body": "L’adresse est peut-être mal saisie, ou la page a peut-être été déplacée.",
+    "home": "Retour à l’accueil"
+  }
+}

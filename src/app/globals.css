@@ -1,0 +1,941 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens from the V6 design system ("00 Design system · Foundations"),
+ * with one refinement: text-2 and text-3 are lighter for contrast.
+ *   text-2  #BDBDC2 → #C9C9CE  (10.4:1 → 11.9:1 on bg)
+ *   text-3  #8C8C93 → #A1A1A8  ( 5.9:1 →  7.6:1 on bg, 6.6:1 on bg-elevated)
+ */
+@theme {
+  --color-bg: #0c0c0e;
+  --color-bg-raised: #141416;
+  --color-bg-elevated: #1c1c1f;
+  --color-stage: #111113;
+  --color-line: #2a2a30;
+  --color-line-strong: #3d3d44;
+  --color-text: #f4f4f2;
+  --color-text-2: #c9c9ce;
+  --color-text-3: #a1a1a8;
+  --color-accent: #e7b46a;
+  --color-accent-soft: #2b2214;
+  --color-accent-text: #f3cd94;
+  --color-on-light: #0c0c0e;
+  --color-on-light-2: #4a4a4d;
+
+  --font-sans: var(--font-onest), "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
+
+  /* Type scale: desktop / phone sizes from the design system, fluid between. */
+  --text-display-xl: clamp(3.5rem, 11.2vw, 10.5rem);
+  --text-display-xl--line-height: 0.9;
+  --text-display-xl--letter-spacing: -0.05em;
+  --text-display: clamp(2.75rem, 7.6vw, 7rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.045em;
+  --text-h2: clamp(2.25rem, 4.4vw, 4rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h3: clamp(1.75rem, 2.8vw, 2.5rem);
+  --text-h3--line-height: 1.1;
+  --text-h3--letter-spacing: -0.03em;
+  --text-lead: clamp(1.1875rem, 1.7vw, 1.5rem);
+  --text-lead--line-height: 1.35;
+  --text-lead--letter-spacing: -0.01em;
+  --text-body: clamp(1rem, 1.2vw, 1.0625rem);
+  --text-body--line-height: 1.55;
+  --text-small: clamp(0.875rem, 1vw, 0.9375rem);
+  --text-small--line-height: 1.45;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.35;
+
+  --radius-control: 8px;
+  --radius-media: 16px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 25rem;
+}
+
+:root {
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+  --dur-scene: 900ms;
+  /* Layout grid: margin per width (64 / 40 / 32 / 20 px in the boards). */
+  --page-margin: clamp(1.25rem, 4.45vw, 4rem);
+  --page-max: 98rem;
+  --section-gap: clamp(6rem, 11.1vw, 10rem);
+  --header-h: 4.5rem;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-weight: 500;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-light);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: from-font;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  [dir="rtl"] {
+    unicode-bidi: isolate;
+  }
+}
+
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+  }
+
+  /* Screens and photographs get a hairline so light images keep an edge on the dark ground. */
+  .media-outline {
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.1);
+  }
+
+  .phone-frame {
+    border: 4px solid #2e2e34;
+    background: #0c0c0e;
+    box-shadow:
+      0 1px 0 0 oklch(1 0 0 / 0.06) inset,
+      0 30px 60px -20px oklch(0 0 0 / 0.7);
+  }
+
+  .stage-shadow {
+    box-shadow:
+      0 0 0 1px oklch(1 0 0 / 0.08),
+      0 24px 48px -16px oklch(0 0 0 / 0.6),
+      0 60px 120px -40px oklch(0 0 0 / 0.55);
+  }
+}
+
+/*
+ * Scroll-driven reveals. CSS only, so content is visible without JavaScript,
+ * in browsers without scroll timelines, and with reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .reveal-media {
+      animation: reveal-media linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* No opacity here: captions inside revealed figures keep their full contrast. */
+@keyframes reveal-media {
+  from {
+    scale: 0.94;
+    translate: 0 48px;
+  }
+  to {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+/*
+ * How I work (V7 design). From 1024 px, the index marks the
+ * principle crossing the middle of the screen. Each principle names a view
+ * timeline (--hiw-01 to --hiw-06) narrowed to a band across the middle of the
+ * screen, and its index item runs on that timeline. Without scroll timelines,
+ * or with reduced motion, nothing is marked and nothing moves.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (timeline-scope: --hiw) {
+    .hiw {
+      timeline-scope: --hiw-01, --hiw-02, --hiw-03, --hiw-04, --hiw-05, --hiw-06;
+    }
+
+    .hiw-principle {
+      view-timeline-name: var(--hiw-timeline);
+      view-timeline-inset: 48% 48%;
+    }
+
+    .hiw-index-item {
+      animation: hiw-mark linear;
+      animation-timeline: var(--hiw-timeline);
+      animation-range: cover;
+    }
+
+    .hiw-index-number {
+      animation: hiw-mark-number linear;
+      animation-timeline: var(--hiw-timeline);
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes hiw-mark {
+  0%,
+  100% {
+    color: var(--color-text-2);
+    border-inline-start-color: transparent;
+  }
+  6%,
+  94% {
+    color: var(--color-text);
+    border-inline-start-color: var(--color-accent);
+  }
+}
+
+@keyframes hiw-mark-number {
+  0%,
+  100% {
+    color: var(--color-text-3);
+  }
+  6%,
+  94% {
+    color: var(--color-accent-text);
+  }
+}
+
+/* View transitions between the homepage and the case studies. */
+::view-transition-group(.morph) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-in-out);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+  }
+}
+
+/* The perspective gallery drifts slowly; it pauses when asked to and never runs with reduced motion. */
+@keyframes gallery-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-12%, -18%, 0);
+  }
+}
+
+@media (forced-colors: active) {
+  .media-outline,
+  .phone-frame {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Lightbox for expandable images. */
+.lightbox {
+  margin: auto;
+  width: min(100% - 2rem, 96rem);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-media);
+  background: var(--color-bg-raised);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+  box-shadow: 0 40px 120px -20px oklch(0 0 0 / 0.8), 0 0 0 1px oklch(1 0 0 / 0.08);
+}
+
+.lightbox::backdrop {
+  background: oklch(0.1 0 0 / 0.86);
+}
+
+.lightbox-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.lightbox-image {
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  max-height: calc(100dvh - 9rem);
+  overflow-y: auto;
+}
+
+.lightbox-image--phone {
+  width: min(100%, 26rem);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox,
+  .lightbox::backdrop {
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      scale var(--dur-base) var(--ease-out),
+      overlay var(--dur-base) allow-discrete,
+      display var(--dur-base) allow-discrete;
+  }
+
+  .lightbox {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  .lightbox[open] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .lightbox::backdrop {
+    opacity: 0;
+  }
+
+  .lightbox[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .lightbox[open] {
+      opacity: 0;
+      scale: 0.96;
+    }
+
+    .lightbox[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Header: transparent over the hero's dark field, a quiet glass layer elsewhere. */
+.site-header {
+  background: oklch(0.15 0.003 285 / 0.86);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 1px 0 0 oklch(1 0 0 / 0.06);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .site-header {
+    background: var(--color-bg);
+  }
+}
+
+/* Mobile menu: a full-screen modal dialog. */
+.mobile-menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+}
+
+.mobile-menu::backdrop {
+  background: var(--color-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu {
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      translate var(--dur-base) var(--ease-out),
+      overlay var(--dur-base) allow-discrete,
+      display var(--dur-base) allow-discrete;
+    opacity: 0;
+    translate: 0 -8px;
+  }
+
+  .mobile-menu[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .mobile-menu[open] {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+
+  .mobile-menu[open] .mobile-menu-link {
+    animation: menu-item var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(80ms + var(--i, 0) * 40ms);
+  }
+}
+
+@keyframes menu-item {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* Hero: a field of every project's screens on a tilted plane (Pencil: rx 56°, rz −12°, distance 3000, scale 0.86). */
+.hero {
+  /* One board pixel at 1440; capped so wide screens keep the 1440 composition. */
+  --u: min(1cqw, 15px);
+  container-type: inline-size;
+  min-height: clamp(40rem, calc(100svh - var(--header-h)), 58rem);
+}
+
+/* Phones (V6, 390): the field is a band of its own under the buttons. */
+@media (width < 48rem) {
+  .hero {
+    --u: 1.75cqw;
+    --band: 21rem;
+    min-height: auto;
+  }
+
+  .hero .hero-field {
+    top: auto;
+    height: var(--band);
+  }
+
+  .hero .hero-plane {
+    top: -5rem;
+  }
+
+  .hero .hero-fade {
+    background: linear-gradient(
+      180deg,
+      #0c0c0e 0%,
+      #0c0c0e calc(100% - var(--band)),
+      #0c0c0e00 calc(100% - var(--band) + 3rem)
+    );
+  }
+}
+
+.hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  perspective: 3000px;
+  perspective-origin: 50% 30%;
+}
+
+.hero-field::before {
+  /* The soft light under the plane (Pencil: 1000 × 520 ellipse, blur 140). */
+  content: "";
+  position: absolute;
+  inset-inline-start: 18%;
+  top: 58%;
+  width: 70cqw;
+  height: 36cqw;
+  /* A gradient, not a 140 px blur filter: the same soft light at a fraction of the paint cost. */
+  background: radial-gradient(closest-side, #2b2a33 0%, #2b2a3399 45%, #2b2a3300 100%);
+  transform: scale(1.6);
+}
+
+.hero-plane {
+  position: absolute;
+  top: calc(var(--u) * 20);
+  inset-inline-start: calc(var(--u) * -29);
+  width: calc(var(--u) * 175);
+  transform-origin: 50% 50%;
+  transform: rotateX(56deg) rotateZ(-12deg) scale(0.86);
+  /* Flat: the tiles never leave the plane, so one 3D layer is enough (no preserve-3d context to sort). */
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(var(--u) * 2.78);
+}
+
+.hero-tile {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-bg-raised);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.08);
+  opacity: 0.62;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.hero-tile.is-current {
+  opacity: 1;
+}
+
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #0c0c0e 0%,
+    #0c0c0ef5 46%,
+    #0c0c0ea6 62%,
+    #0c0c0e33 78%,
+    #0c0c0e00 90%
+  );
+}
+
+.hero-controls {
+  position: absolute;
+  /* Aligned with the page column, which stops growing at --page-max. */
+  inset-inline: max(var(--page-margin), calc((100% - var(--page-max)) / 2 + var(--page-margin)));
+  bottom: clamp(1rem, 2.6vw, 1.75rem);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* The gallery's stand-in label: on the screens, at the end of the page column, above the controls. */
+.hero-standin {
+  inset-inline-end: max(var(--page-margin), calc((100% - var(--page-max)) / 2 + var(--page-margin)));
+  bottom: calc(clamp(1rem, 2.6vw, 1.75rem) + 3.25rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-grid {
+    animation: gallery-drift 70s var(--ease-in-out) infinite alternate;
+  }
+
+  [data-still] .hero-grid {
+    animation-play-state: paused;
+  }
+
+  .hero-plane {
+    animation: plane-in 1400ms var(--ease-out) both;
+  }
+
+  .hero-intro,
+  .hero-actions,
+  .hero-controls {
+    animation: rise var(--dur-slow) var(--ease-out) both;
+  }
+
+  .hero-intro {
+    animation-delay: 120ms;
+  }
+
+  .hero-actions {
+    animation-delay: 220ms;
+  }
+
+  .hero-controls {
+    animation-delay: 700ms;
+  }
+
+  .hero-now {
+    animation: now-in var(--dur-base) var(--ease-out) both;
+  }
+}
+
+/* Movement only, no fade: the screens are the page's largest paint and must show at once. */
+@keyframes plane-in {
+  from {
+    translate: 0 6%;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes now-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+    filter: blur(2px);
+  }
+}
+
+/* Project scenes on the homepage. */
+.scene {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-stage);
+}
+
+.scene-canvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2.5rem var(--page-margin);
+}
+
+@media (width >= 48rem) {
+  .scene-canvas {
+    display: block;
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding: 0;
+    aspect-ratio: var(--ar);
+    container-type: inline-size;
+  }
+
+  .scene-item {
+    position: absolute;
+    left: calc(var(--x) / var(--cw) * 100%);
+    top: calc(var(--y) / var(--ch) * 100%);
+    width: calc(var(--w) / var(--cw) * 100%);
+  }
+}
+
+/* Media in a scene settles as it scrolls in; scroll-driven, so it never blocks
+   content. Only on the composed (md and up) layout: stacked phone scenes stay still. */
+@media (prefers-reduced-motion: no-preference) and (width >= 48rem) {
+  @supports (animation-timeline: view()) {
+    .scene .scene-depth-1 {
+      animation: depth-1 linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 50%;
+    }
+
+    .scene .scene-depth-2 {
+      animation: depth-2 linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 55%;
+    }
+  }
+}
+
+@keyframes depth-1 {
+  from {
+    translate: 0 64px;
+    opacity: 0.4;
+  }
+}
+
+@keyframes depth-2 {
+  from {
+    translate: 0 120px;
+    opacity: 0;
+  }
+}
+
+/* Store Manager: exploded layers. As in V6, each layer is projected on its own
+   (rx 56°, rz −38°, distance 2600, scale 0.62) and the layers sit 140 px apart
+   on a 1440-wide board; the spread grows as the stack scrolls into view. */
+@property --spread {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 9.72cqw;
+}
+
+@property --lift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.layers {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.layers-stage {
+  position: relative;
+  aspect-ratio: 1440 / 820;
+}
+
+.layers-stack {
+  position: absolute;
+  left: 0;
+  top: calc(318 / 820 * 100%);
+  width: calc(1120 / 1440 * 100%);
+  aspect-ratio: 1120 / 645;
+}
+
+.layers-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  transform: translateY(calc(var(--d) * var(--spread) * -1 - var(--lift))) perspective(2600px) rotateX(56deg)
+    rotateZ(-38deg) scale(0.62);
+  filter: brightness(0.7) saturate(0.85);
+  transition:
+    --lift var(--dur-slow) var(--ease-out),
+    filter var(--dur-base) var(--ease-out);
+}
+
+.layers-layer img {
+  box-shadow:
+    0 0 0 1px oklch(1 0 0 / 0.12),
+    0 50px 90px -20px oklch(0 0 0 / 0.8);
+}
+
+.layers-layer.is-selected {
+  --lift: 1.4cqw;
+  filter: none;
+}
+
+.layers-labels {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.layers-label {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.layers-leader {
+  display: none;
+}
+
+.layers-button {
+  justify-self: start;
+  min-height: 2.75rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--color-text-2);
+  text-align: start;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.layers-label.is-selected .layers-button,
+.layers-button:hover {
+  color: var(--color-text);
+}
+
+.layers-label.is-selected .layers-button::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 0.625rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  vertical-align: 0.15em;
+}
+
+.layers-body {
+  max-width: 21rem;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--color-text-3);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.layers-label.is-selected .layers-body {
+  color: var(--color-text-2);
+}
+
+.layers-hint {
+  padding-top: 0.5rem;
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+
+@media (width >= 48rem) {
+  .layers {
+    display: block;
+    aspect-ratio: 1440 / 820;
+  }
+
+  .layers-stage {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .layers-labels {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .layers-label {
+    position: absolute;
+    left: calc(984 / 1440 * 100%);
+    top: calc((202 + var(--row) * 140) / 820 * 100%);
+    width: calc(330 / 1440 * 100%);
+    padding: 0;
+    border: 0;
+    pointer-events: auto;
+  }
+
+  .layers-leader {
+    display: block;
+    position: absolute;
+    right: calc(100% + 1rem);
+    top: 1.35rem;
+    width: calc(200 / 330 * 100%);
+    height: 1px;
+    background: oklch(0.96 0.003 100 / 0.35);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .layers-leader::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--color-text);
+  }
+
+  .layers-label.is-selected .layers-leader {
+    background: var(--color-accent);
+  }
+
+  .layers-label.is-selected .layers-leader::before {
+    background: var(--color-accent);
+  }
+
+  .layers-hint {
+    position: absolute;
+    left: calc(984 / 1440 * 100%);
+    bottom: 3%;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layers-layer {
+    transition: filter var(--dur-fast) linear;
+  }
+}
+
+/* Case-study board heroes: labelled screens on a tilted plane. */
+.case-board-stage {
+  perspective: 2400px;
+  perspective-origin: 50% 20%;
+  padding: 2rem var(--page-margin) 3rem;
+}
+
+.case-board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (width < 48rem) {
+  .case-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-board > * {
+    grid-column: span 2 / span 2;
+  }
+
+  .case-board > .col-span-1 {
+    grid-column: span 1 / span 1;
+  }
+}
+
+@media (width >= 48rem) {
+  .case-board-stage {
+    padding: 9rem var(--page-margin) 0;
+    height: clamp(36rem, 57vw, 52rem);
+    max-width: 110rem;
+    margin-inline: auto;
+  }
+
+  .case-board {
+    width: 92%;
+    margin-inline: auto;
+    gap: 2.5rem 2rem;
+    transform: rotateX(38deg) rotateZ(-8deg) scale(0.92);
+    transform-origin: 50% 0%;
+    transform-style: preserve-3d;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-board > * {
+    animation: board-in var(--dur-slow) var(--ease-out) backwards;
+    animation-delay: calc(120ms + var(--i, 0) * 70ms);
+  }
+}
+
+@keyframes board-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}

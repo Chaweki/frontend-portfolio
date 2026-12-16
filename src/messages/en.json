@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "siteName": "Ahmed Chaouki Maamri",
+    "title": "Ahmed Chaouki Maamri · Frontend Engineer & Creative Developer",
+    "description": "Frontend engineer and creative developer with 4+ years in production. Marketplaces, back offices, ERPs, landing pages and mobile apps, in React, Next.js, Vue and React Native.",
+    "caseStudySuffix": "Case study"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Ahmed Chaouki Maamri, home",
+    "homeSuffix": "home",
+    "label": "Main",
+    "work": "Work",
+    "experience": "Experience",
+    "about": "About",
+    "contact": "Contact",
+    "cv": "Resume",
+    "cvLabel": "Open the CV (PDF, live portfolio)",
+    "menu": "Menu",
+    "openMenu": "Open the menu",
+    "closeMenu": "Close the menu",
+    "language": "Language",
+    "switchTo": "Lire en français",
+    "otherLocaleShort": "FR"
+  },
+  "hero": {
+    "nameFirst": "Ahmed Chaouki",
+    "nameLast": "Maamri",
+    "title": "Frontend Engineer & Creative Developer",
+    "intro": "I build web applications, back offices, landing pages and interactive interfaces. 4+ years in production, on the web and on mobile.",
+    "viewWork": "View selected work",
+    "downloadCv": "Download CV",
+    "nowShowing": "Now showing",
+    "galleryLabel": "Stand-in illustrations of the projects",
+    "pauseMotion": "Pause the gallery",
+    "playMotion": "Play the gallery"
+  },
+  "work": {
+    "title": "Selected work",
+    "intro": "Eight projects: my own storefront, its back office and a clinic SaaS, all in development; three products built in teams; landing pages and an author's website for clients.",
+    "indexLabel": "All eight projects",
+    "projectCount": "{index} of {total}",
+    "layersLabel": "Layers of the Store Manager stack",
+    "layersHint": "Choose a layer to bring it forward.",
+    "explode": "Spread the layers",
+    "collapse": "Stack the layers"
+  },
+  "caseStudy": {
+    "allWork": "All work",
+    "overview": "Overview",
+    "contribution": "My contribution",
+    "decisions": "Challenges and decisions",
+    "demos": "Visual demonstrations",
+    "next": "Next case study",
+    "links": "Links",
+    "facts": "Project facts",
+    "expand": "View larger: {caption}",
+    "close": "Close",
+    "dialogLabel": "Enlarged image",
+    "opensInNewTab": "opens in a new tab",
+    "projectOf": "Project {index} of {total}",
+    "challenge": "Challenge",
+    "decision": "Decision"
+  },
+  "media": {
+    "withheld": "Image withheld until its publication is approved",
+    "standIn": "Stand-in illustration of: {alt}",
+    "standInTag": "Stand-in illustration",
+    "standInGroup": "Stand-in illustrations",
+    "standInCaption": "The original shows: {caption}"
+  },
+  "experience": {
+    "title": "Experience",
+    "downloadCv": "Download the full CV",
+    "whatIDid": "What I did",
+    "projects": "Projects",
+    "stack": "Stack",
+    "openCase": "Case study",
+    "timelineLabel": "Roles from {start} to today, one track per role",
+    "now": "Now"
+  },
+  "expertise": {
+    "title": "Engineering expertise",
+    "legendCase": "Case study in this portfolio",
+    "legendRole": "Role from my experience (text only)",
+    "seenIn": "Seen in",
+    "builtWith": "Built with",
+    "caseStudy": "Case study",
+    "role": "Role"
+  },
+  "howIWork": {
+    "title": "How I work",
+    "index": "Principles",
+    "inPractice": "In practice"
+  },
+  "about": {
+    "title": "About",
+    "portraitNote": "Portrait"
+  },
+  "contact": {
+    "title": "Let's build something together.",
+    "liveContact": "Contact me on the live portfolio",
+    "recruitersEyebrow": "For recruiters and teams",
+    "recruitersTitle": "Frontend engineering roles",
+    "recruitersBody": "React, Next.js, Vue or React Native, on product teams that care about the details: remote, or on site with relocation. The CV has the full history.",
+    "recruitersAction": "Open the CV (PDF)",
+    "projectsEyebrow": "For freelance projects",
+    "projectsTitle": "Web applications, storefronts and landing pages",
+    "projectsBody": "Tell me what you are building, who it is for and when it needs to ship. I reply with questions or a first plan.",
+    "projectsAction": "Write about a project on the live portfolio",
+    "profiles": "Profiles"
+  },
+  "footer": {
+    "rights": "© 2026 Ahmed Chaouki Maamri · Frontend Engineer & Creative Developer",
+    "backToTop": "Back to top",
+    "showcase": "Technical showcase build. Project images are original stand-in illustrations; the live portfolio shows the real screens.",
+    "livePortfolio": "Open the live portfolio"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "body": "The address may be mistyped, or the page may have moved.",
+    "home": "Back to the homepage"
+  }
+}

@@ -1,0 +1,39 @@
+# Dependencies, builds and test output
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# Environment: only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Images are generated into public/media (npm run media:demo); nothing else is committed
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.avif
+*.pdf
+*.psd
+*.pen
+*.mp4
+*.webm
+*.mov
+*.webp
+!/public/media/*.webp
+
+# Logs, OS and editor files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
