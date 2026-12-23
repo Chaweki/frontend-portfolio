@@ -549,7 +549,6 @@ export const fr: SiteCopy = {
           "L’adaptateur qui relie le module VPN natif à React Native, et le débogage de ce module sur Android",
           ...(confirmed.iosBridgeWork ? ["Intégration du pont Swift et Objective-C existant sur iOS"] : []),
           "Cycle de vie du tunnel : état relu à l’ouverture, arrêt à la déconnexion, connexion dès l’ouverture de l’application, en option",
-          "Connexion OpenID Connect réservée au personnel autorisé, avec une session conservée d’un lancement à l’autre",
           "Journal des requêtes DNS dans l’application, filtré entre requêtes résolues et bloquées",
           "Migration de React Native 0.69 vers 0.74 avec le passage à la nouvelle bibliothèque native ; signature des versions Android",
         ],
@@ -570,8 +569,8 @@ export const fr: SiteCopy = {
             figures: [{ media: "alt-home", caption: "Écran d’accueil, bouclier désactivé, dans l’émulateur Android." }],
           },
           {
-            title: "Une connexion réservée au personnel autorisé",
-            body: "L’application est réservée au personnel autorisé. Elle connecte l’utilisateur en OpenID Connect et n’ouvre l’accès qu’aux comptes autorisés pour elle. La session est conservée d’un lancement à l’autre.",
+            title: "Connexion existante",
+            body: "L’application est réservée au personnel autorisé. Le mécanisme de connexion existant a été développé par un autre développeur ; mon travail confirmé concerne l’adaptateur VPN natif et son débogage.",
             figures: [{ media: "alt-login", caption: "Écran de connexion, dans l’émulateur Android." }],
           },
           {
@@ -593,7 +592,6 @@ export const fr: SiteCopy = {
               items: [
                 "Adaptateur vers le module VPN natif Kotlin, Android",
                 ...(confirmed.iosBridgeWork ? ["Pont Swift et Objective-C, iOS"] : []),
-                "Connexion OpenID Connect",
               ],
             },
             {
@@ -763,7 +761,7 @@ export const fr: SiteCopy = {
       meta: [
         { label: "Périmètre", value: "Biographie · catalogue de livres · pages livre avec avis · contact" },
         { label: "Réalisé avec", value: "WordPress · WooCommerce · thème Auteur · WPBakery Page Builder" },
-        { label: "Référencement et hébergement", value: "Yoast SEO · Hostinger · migration du domaine" },
+        { label: "Référencement et hébergement", value: "Yoast SEO · Hostinger" },
       ],
       caseLinkLabel: "Lire l’étude de cas",
       sceneNote: "Site en ligne, en italien · illustrations à la place des captures de décembre 2026",
@@ -802,7 +800,7 @@ export const fr: SiteCopy = {
           "Avis des lecteurs sur les pages livre, et formulaire de contact",
           "Thème Auteur et WPBakery Page Builder, personnalisés pour les pages de l’auteur",
           "Configuration du référencement avec Yoast SEO",
-          "Mise en ligne chez Hostinger et migration du domaine",
+          "Mise en ligne chez Hostinger",
         ],
         decisions: [
           {
@@ -848,7 +846,7 @@ export const fr: SiteCopy = {
               title: "Contenu et référencement",
               items: ["Yoast SEO : titres, descriptions, plan du site, données structurées", "Avis sur les produits", "Contact Form 7"],
             },
-            { title: "Hébergement", items: ["Hostinger", "Migration du domaine"] },
+            { title: "Hébergement", items: ["Hostinger"] },
           ],
         },
         links: [
