@@ -570,7 +570,7 @@ export const fr: SiteCopy = {
           },
           {
             title: "Connexion existante",
-            body: "L’application est réservée au personnel autorisé. Le mécanisme de connexion existant a été développé par un autre développeur ; mon travail confirmé concerne l’adaptateur VPN natif et son débogage.",
+            body: "L’application est réservée au personnel autorisé. L’écran de connexion permet d’accéder à l’application interne.",
             figures: [{ media: "alt-login", caption: "Écran de connexion, dans l’émulateur Android." }],
           },
           {
@@ -798,7 +798,7 @@ export const fr: SiteCopy = {
           "Site d’auteur sous WordPress : page d’accueil, biographie, catalogue de livres et contact",
           "Pages livre en produits WooCommerce, avec des liens vers les libraires plutôt qu’un paiement sur le site",
           "Avis des lecteurs sur les pages livre, et formulaire de contact",
-          "Thème Auteur et WPBakery Page Builder, personnalisés pour les pages de l’auteur",
+          "Pages réalisées avec le thème Auteur et WPBakery Page Builder",
           "Configuration du référencement avec Yoast SEO",
           "Mise en ligne chez Hostinger",
         ],
