@@ -554,7 +554,7 @@ export const en: SiteCopy = {
           },
           {
             title: "Existing sign-in flow",
-            body: "The app is for authorized personnel only. Its existing sign-in flow was implemented by another developer; my confirmed work concerned the native VPN adapter and debugging.",
+            body: "The app is for authorized personnel only. The sign-in screen provides access to the internal application.",
             figures: [{ media: "alt-login", caption: "Sign-in screen, in the Android emulator." }],
           },
           {
@@ -782,7 +782,7 @@ export const en: SiteCopy = {
           "Author website on WordPress: home page, biography, book catalogue and contact",
           "Book pages as WooCommerce products, linking to retailers instead of an on-site checkout",
           "Readers' reviews on book pages, and a contact form",
-          "Auteur theme and WPBakery Page Builder, customised for the author's pages",
+          "Page layouts built with the Auteur theme and WPBakery Page Builder",
           "Search setup with Yoast SEO",
           "Deployment on Hostinger",
         ],
