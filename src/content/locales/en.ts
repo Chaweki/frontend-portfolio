@@ -533,7 +533,6 @@ export const en: SiteCopy = {
           "The adapter that connects the native VPN module to React Native, and debugging of that module on Android",
           ...(confirmed.iosBridgeWork ? ["Integration of the existing Swift and Objective-C bridge on iOS"] : []),
           "Tunnel lifecycle: status read on opening, stop on logout, optional connection as soon as the app opens",
-          "OpenID Connect sign-in for authorized personnel only, with a session kept between launches",
           "DNS query log in the app, filtered by resolved or blocked queries",
           "Upgrade from React Native 0.69 to 0.74 with the move to the new native library; Android release signing",
         ],
@@ -554,8 +553,8 @@ export const en: SiteCopy = {
             figures: [{ media: "alt-home", caption: "Home screen with the shield off, in the Android emulator." }],
           },
           {
-            title: "Sign-in for authorized personnel",
-            body: "The app is for authorized personnel only. It signs the user in with OpenID Connect and lets in only the accounts authorized for it. The session is kept between launches.",
+            title: "Existing sign-in flow",
+            body: "The app is for authorized personnel only. Its existing sign-in flow was implemented by another developer; my confirmed work concerned the native VPN adapter and debugging.",
             figures: [{ media: "alt-login", caption: "Sign-in screen, in the Android emulator." }],
           },
           {
@@ -577,7 +576,6 @@ export const en: SiteCopy = {
               items: [
                 "Adapter to the native Kotlin VPN module, Android",
                 ...(confirmed.iosBridgeWork ? ["Swift and Objective-C bridge, iOS"] : []),
-                "OpenID Connect sign-in",
               ],
             },
             {
@@ -747,7 +745,7 @@ export const en: SiteCopy = {
       meta: [
         { label: "Scope", value: "Biography · book catalogue · book pages with reviews · contact" },
         { label: "Built with", value: "WordPress · WooCommerce · Auteur theme · WPBakery Page Builder" },
-        { label: "Search and hosting", value: "Yoast SEO · Hostinger · domain migration" },
+        { label: "Search and hosting", value: "Yoast SEO · Hostinger" },
       ],
       caseLinkLabel: "Read the case study",
       sceneNote: "Live site, in Italian · stand-ins for captures from December 2026",
@@ -786,7 +784,7 @@ export const en: SiteCopy = {
           "Readers' reviews on book pages, and a contact form",
           "Auteur theme and WPBakery Page Builder, customised for the author's pages",
           "Search setup with Yoast SEO",
-          "Deployment on Hostinger and migration of the domain",
+          "Deployment on Hostinger",
         ],
         decisions: [
           {
@@ -832,7 +830,7 @@ export const en: SiteCopy = {
               title: "Content and search",
               items: ["Yoast SEO: titles, descriptions, sitemap, structured data", "Product reviews", "Contact Form 7"],
             },
-            { title: "Hosting", items: ["Hostinger", "Domain migration"] },
+            { title: "Hosting", items: ["Hostinger"] },
           ],
         },
         links: [
